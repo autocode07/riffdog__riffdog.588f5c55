@@ -47,7 +47,10 @@ class RDConfig:
             self.scan_mode = ScanMode.LIGHT
 
         def __getattr__(self, name):
-            return self._configurations[name]
+            """TODO: Implement this function"""
+            if name in self._configurations:
+                return self._configurations[name]
+            raise AttributeError(f"'{self.__class__.__name__}' object has no attribute '{name}'")
 
         def __setattr__(self, name, value):
             self._configurations[name] = value
